@@ -361,3 +361,14 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Removing Solution Items folder from source control.
+*.slnx
+
+# Common Ignored Files.
+.vs/
+bin/
+obj/
+
+# Excluding Published profiles
+*.pubxml.user
