@@ -1,0 +1,30 @@
+﻿@page "/Mikes-CuisineMania/not-found"
+@inject NavigationManager navManger;
+
+<head>
+    <PageTitle>Page Not Found</PageTitle>
+    <meta name="robots" content="noindex,nofollow" />
+</head>
+
+<body>
+    <!--If the user goes to an unknown page, an error message will display to return to the home page.-->
+    <div class="container-xxl">
+       <div class="notFoundSection">
+            <img src="../images/redQuestionMark.png">
+            <h1>Unfortunately, the page you are trying to look for has not been found...</h1>
+            <p>
+                It seems like you're lost right now. Ensure that you have typed the URL correctly or you may click on the button below to return
+                to the home page of this website.
+            </p>
+            <button class="btn btn-primary bi bi-door-open-fill" @onclick="navigateHome"> Return Home</button>
+        </div>
+    </div>
+</body>
+
+
+@code {
+    public void navigateHome()
+    {
+        navManger.NavigateTo("/Mikes-CuisineMania/home");
+    }
+}

@@ -1,0 +1,8 @@
+﻿services:
+  blazor-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mikes-cuisinemania
+    ports:
+      - "8080:80"

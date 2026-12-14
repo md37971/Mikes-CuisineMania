@@ -1,0 +1,265 @@
+﻿@page "/Mikes-CuisineMania/savedMeals"
+@inject NavigationManager navManager;
+
+<head>
+    <PageTitle>Saved Meals</PageTitle>
+    <meta name="robots" content="noindex,nofollow" />
+</head>
+
+<body>
+    <div class="container-xxl">
+        <div class="bannerContainer">
+            <form class="radioSearchForm">
+                <div class="introHeader">
+                    <h1><u>-=Saved Food Page=-</u></h1>
+                    <h3>This page is where you can view your saved meals currently in this session! Search for your saved food to filter.</h3>
+                    <div class="searchContainer">
+                        <!--Input box for a user to search through saved meals.-->
+                        <input type="text" @bind="searchFoodItem" placeholder="Search saved food..." />
+                        <button type="button" class="btn btn-primary bi bi-search" @onclick="FilterName"> Search</button>
+                    </div>
+                </div>
+                <!--Buttons to filter categories of saved meals.-->
+                <div class="filterButtons">
+                    <h4>Filter by Category</h4>
+                    <input type="radio" class="btn-check" name="filter" value="ClearFilter" id="ClearFilter" autocomplete="off" @onclick="ResetSearch">
+                    <label class="btn btn-outline-danger" for="ClearFilter">Clear Filter</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterBeef" id="FilterBeef" autocomplete="off" @onclick="FilterBeef">
+                    <label class="btn btn-outline-primary" for="FilterBeef">Beef</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterBreakfast" id="FilterBreakfast" autocomplete="off" @onclick="FilterBreakfast">
+                    <label class="btn btn-outline-primary" for="FilterBreakfast">Breakfast</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterChicken" id="FilterChicken" autocomplete="off" @onclick="FilterChicken">
+                    <label class="btn btn-outline-primary" for="FilterChicken">Chicken</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterDesert" id="FilterDesert" autocomplete="off" @onclick="FilterDessert">
+                    <label class="btn btn-outline-primary" for="FilterDesert">Desert</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterGoat" id="FilterGoat" autocomplete="off" @onclick="FilterGoat">
+                    <label class="btn btn-outline-primary" for="FilterGoat">Goat</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterLamb" id="FilterLamb" autocomplete="off" @onclick="FilterLamb">
+                    <label class="btn btn-outline-primary" for="FilterLamb">Lamb</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterPasta" id="FilterPasta" autocomplete="off" @onclick="FilterPasta">
+                    <label class="btn btn-outline-primary" for="FilterPasta">Pasta</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterPork" id="FilterPork" autocomplete="off" @onclick="FilterPork">
+                    <label class="btn btn-outline-primary" for="FilterPork">Pork</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterSeafood" id="FilterSeafood" autocomplete="off" @onclick="FilterSeafood">
+                    <label class="btn btn-outline-primary" for="FilterSeafood">Seafood</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterSide" id="FilterSide" autocomplete="off" @onclick="FilterSide">
+                    <label class="btn btn-outline-primary" for="FilterSide">Side</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterStarter" id="FilterStarter" autocomplete="off" @onclick="FilterStarter">
+                    <label class="btn btn-outline-primary" for="FilterStarter">Starter</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterVegan" id="FilterVegan" autocomplete="off" @onclick="FilterVegan">
+                    <label class="btn btn-outline-primary" for="FilterVegan">Vegan</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterVegetarian" id="FilterVegetarian" autocomplete="off" @onclick="FilterVegetarian">
+                    <label class="btn btn-outline-primary" for="FilterVegetarian">Vegetarian</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterMiscellaneous" id="FilterMiscellaneous" autocomplete="off" @onclick="FilterMiscellaneous">
+                    <label class="btn btn-outline-primary" for="FilterMiscellaneous">Miscellaneous</label>
+                </div>
+            </form>
+        </div>
+        <div class="tableContainer">
+            @if (allSavedFoods.Count <= 0) {
+                <!--If there are no saved meals saved, display that no meals have been saved yet.-->
+                <div class="noSavedFoodsMessage">
+                    <h1>You do not have any saved meals saved.</h1>
+                    <p>
+                        There are no saved meals here because no meals have been saved. When you save a meal on its page, you can save it and your saved meal will show up in this page.
+                    </p>
+                </div>
+            }else if (filterSavedFoods.Count > 0) {
+                <!--When a user saves a meal from its meal page, it'll be displayed in the table.-->
+                <h4>Search Results: @searchResultsCount</h4>
+                <div class="tableOverflow">
+                    <table class="savedFoodTable table table-bordered table-striped">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Meal ID</th>
+                                <th>Saved Date</th>
+                                <th>Visit Page</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < filterSavedFoods.Count; i++) {
+                                int index = i;
+                                var savedItem = filterSavedFoods[index];
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>
+                                        <img src="@savedItem.strMealThumb" style="width:100px; height:100px">
+                                    </td>
+                                    <td>@savedItem.strMeal</td>
+                                    <td>@savedItem.strCategory</td>
+                                    <td>@savedItem.idMeal</td>
+                                    <td>
+                                        <p>@savedItem.savedDate @savedItem.savedTime</p>
+                                    </td>
+                                    <td>
+                                    <button id="viewItemButton" class="bi bi-book-fill" @onclick="() => navigateToSavedItem(savedItem.idMeal)"> View Food</button>
+                                        <br />
+                                    <button id="removeItemButton" class="bi bi-star-half" @onclick="() => UnsaveFoodItem(savedItem.strMeal)"> Unsave Food</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }else {
+                <!--When a user types in a search criteria for a saved meal that has no matching results.-->
+                 <div class="noSavedFoodsMessage">
+                     <h1>No Saved Meals Listed</h1>
+                     <p>
+                         No saved food results found matching the search or category criteria. Choose the correct filters or search results to view more saved meals.
+                     </p>
+                 </div>
+             }
+        </div>
+     </div>
+</body>
+
+@code {
+    static List<SavedItem> allSavedFoods = MealStorage.savedMeals; //Assign list to all saved meals stored.
+    static List<SavedItem> filterSavedFoods = allSavedFoods.ToList(); //Assign list to all saved meals stored based on correct search criteria.
+    int searchResultsCount = filterSavedFoods.Count;
+    string searchFoodItem = string.Empty;
+
+    //User can directly visit the saved meal's item.
+    void navigateToSavedItem(string foodID)
+    {
+        navManager.NavigateTo($"/Mikes-CuisineMania/selectedMeal/{foodID}");
+    }
+
+    protected override void OnInitialized()
+    {
+        ResetSearch();
+    }
+
+    //User can filter by name in the search box.
+    public void FilterName()
+    {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p =>p.strMeal.ToUpper().Contains(searchFoodItem.ToUpper())).ToList();
+        searchResultsCount = filterSavedFoods.Count();
+    }
+    
+    //Resets results after using the search button for auto update results.
+    public void ResetSearch()
+    {
+        filterSavedFoods.Clear();
+        filterSavedFoods = allSavedFoods.Where(p => p.strMeal.ToUpper().Contains("".ToUpper())).ToList();
+        searchResultsCount = filterSavedFoods.Count();
+    }
+
+
+    //Methods for searching by category of saved meals.
+    void FilterBeef() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Beef")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterBreakfast() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Breakfast")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterChicken() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Cbicken")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterDessert() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Dessert")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterGoat() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Goat")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterLamb() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Lamb")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterMiscellaneous() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Miscellaneous")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterPasta() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Pasta")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterPork() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Pork")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterSeafood() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Seafood")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterSide() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Side")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterStarter() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Starter")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterVegan() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Vegan")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    void FilterVegetarian() {
+        filterSavedFoods.Clear();
+
+        filterSavedFoods = allSavedFoods.Where(p => p.strCategory.Equals("Vegetarian")).ToList();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+    //User can unsave a meal and remove it from the allSavedFoods list.
+    void UnsaveFoodItem(string foodName)
+    {
+        filterSavedFoods.Clear();
+        //Removes any item that contains the food name from the list.
+        allSavedFoods.RemoveAll(p => p.strMeal.Contains(foodName));
+        FilterName();
+        searchResultsCount = filterSavedFoods.Count;
+    }
+
+}

@@ -1,0 +1,78 @@
+﻿body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.reservationHeader h6 {
+    color: gray;
+}
+
+.reservationHeader {
+    text-align: center;
+}
+
+.reserveFlexBox {
+    display: flex;
+    flex-direction: row;
+}
+
+.reservationContent svg {
+    margin-left: auto;
+    min-width: 160px;
+    min-height: 160px;
+}
+
+.reservationBlock {
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 1px, rgb(209, 213, 219) 0px 0px 0px 1px inset;
+    width: 65vw;
+    height: calc(100%-90dvh);
+    border-radius: 1.5dvh;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1%;
+}
+
+    .reservationBlock hr {
+        border: black solid 2px;
+        background-color: black;
+        width: 35%;
+        margin:auto;
+    }
+
+.reservationContent td {
+    padding: 0.5vw;
+    font-size:medium;
+}
+
+.reserveInformation {
+    width: 40%;
+}
+
+.noteArea {
+    margin-top: 2.5%;
+    height: 40vh;
+    padding: 1%;
+    background-color: lightgray;
+    border-radius: 0.8em;
+}
+
+.buttonsDiv button {
+    margin-top: calc(5%);
+    padding: 1.15%;
+    border-radius: 0.5rem;
+    font-size: large;
+    background-color: rgb(49, 169, 209);
+    color: white;
+    border:none;
+}
+
+    .buttonsDiv button:hover {
+        cursor: pointer;
+        background-color: rgb(36, 140, 175);
+        color:white;
+    }
+
+@media(max-width:950px) {
+    .reservationBlock svg {
+        display:none;
+    }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--CSS links to prevent flash of unstyled content-->
+<link href="/css/reservationForm.css" rel="stylesheet" />
+<link href="/css/footer.css" rel="stylesheet" />
+
+<script>
+        window.getWindowDimensions = function () {
+            return {
+                width: window.innerWidth,
+                height: window.innerHeight
+            };
+        };
+</script>
+<style>
+    .noteMessage {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 40vh;
+    }
+</style>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loading...</title>
+    <base href="/Mikes-CuisineMania" />
+    <link rel="preload" id="webassembly" />
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="RestaurantProjectBalzor.styles.css" rel="stylesheet" />
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+        <div class="noteMessage">
+            <h4>Please wait for an additional few seconds for the meals to be fetched...</h4>
+        </div>
+    </div>
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+</html>

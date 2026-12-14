@@ -1,0 +1,141 @@
+﻿/*For use of creating and updating a reservation form*/
+
+button {
+    border: none;
+}
+
+.formContainer {
+    padding: 5vh;
+    width:55vw;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 5dvh;
+    margin-bottom: 5dvh;
+    border-radius: 0.5rem;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 0px 0px 1px, rgb(209, 213, 219) 0px 0px 0px 1px inset;
+}
+
+#reserveSearchBar {
+    height: 40px;
+    width: 300px;
+}
+
+.noReservationMessage {
+    text-align: center;
+    margin-top: 10%;
+    font-size: x-large;
+}
+
+.nameBox {
+    padding-top: 1.5%;
+    margin-bottom: 3%;
+}
+
+/*Reservation Form*/
+.nameBox {
+    flex-direction: row;
+    display: flex;
+}
+
+.firstName {
+    padding-right: 5vh;
+}
+
+
+.timeBox {
+    flex-direction: row;
+    display: flex;
+}
+
+
+.reservationDate {
+    padding-right: 5vh;
+    margin-bottom: 5%;
+}
+
+.additionalNotes textarea {
+    height: 100px;
+    width: 625px;
+}
+
+.formContainer input[type="date"] {
+    background: none;
+    width: 105%;
+    padding: 5px;
+    border-radius: 0.25rem;
+    border: 1px solid rgb(204, 204, 204);
+}
+
+    .formContainer input[type="date"]:focus {
+        outline: none;
+        border: 2px solid lightblue;
+    }
+
+    .formContainer input[type="date"]:hover {
+        cursor: pointer;
+    }
+
+.formContainer input[type="time"] {
+    background: none;
+    padding: 5px;
+    border: 1px solid rgb(204, 204, 204);
+    width: 105%;
+    border-radius: 0.25rem;
+}
+
+    .formContainer input[type="time"]:focus {
+        outline: none;
+        border: 2px solid lightblue;
+    }
+
+    .formContainer input[type="time"]:hover {
+        cursor: pointer;
+    }
+
+.formContainer select {
+    width: 25%;
+}
+
+.numberGuests select:hover {
+    cursor: pointer;
+}
+
+.additionalNotes textArea {
+    background: none;
+    border-radius: 1vh;
+    width: 100%;
+}
+
+    .additionalNotes textarea:focus {
+        background: none;
+        border: 2px solid rgb(8, 133, 206);
+    }
+
+
+
+#submitButton {
+    color: white;
+    height: 45px;
+    font-size: large;
+    background-color: green;
+    border-radius: 0.5rem;
+}
+
+    #submitButton:hover {
+        cursor: pointer;
+        background-color: darkgreen;
+    }
+
+
+#changePageButton {
+    color: white;
+    height: 45px;
+    font-size: large;
+    background-color: rgb(100, 104, 100);
+    border-radius: 0.5rem;
+}
+
+    #changePageButton:hover {
+        cursor: pointer;
+        background-color: rgb(128, 131, 128);
+    }

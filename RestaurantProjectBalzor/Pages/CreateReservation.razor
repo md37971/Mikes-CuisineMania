@@ -1,0 +1,211 @@
+﻿@page "/Mikes-CuisineMania/createReservation"
+@inject NavigationManager navManager;
+
+<head>
+    <PageTitle>Create Reservation</PageTitle>
+    <meta name="robots" content="noindex,nofollow" />
+</head>
+
+<body>
+    <div class="container-xxl">
+        <div class="formContainer">
+            <form>
+                <h2>Create Reservation</h2>
+                <div class="nameBox">
+                    <div class="firstName">
+                        <label class="bi bi-person-fill"> First Name</label><br>
+                        <input type="text" class="form-control" @bind="custFirstName" placeholder="Enter First Name" required />
+                    </div>
+                    <div class="lastNameBox">
+                        <label class="bi bi-person-fill"> Last Name</label><br>
+                        <input type="text" class="form-control" @bind="custLastName" placeholder="Enter Last Name" required>
+                    </div>
+                </div>
+                <div class="emailAddress">
+                    <label class="bi bi-envelope-fill"> Email Address</label>
+                    <input type="text" class="form-control" @bind="custEmailAddress" placeholder="Enter your Email Address ex. (exampleMail@example.com)" required><br>
+                </div>
+                <div class="phoneNumber">
+                    <label class="bi bi-telephone-fill"> Phone Number</label>
+                    <input type="text" class="form-control" @bind="custPhoneNumber" placeholder="Enter your Phone Number ex. (xxx-xxx-xxxx)" required>
+                    <br>
+                </div>
+                <div class="reservationID">
+                    <label class="bi bi-check-square-fill"> Reservation ID Number</label>
+                    <input type="text" class="form-control" @bind="reserveID" disabled /><br>
+                </div>
+                <div class="timeBox">
+                    <div class="reservationDate">
+                        <label class="bi bi-calendar-fill"> Date of Reservation <span class="bi bi-info-circle" title="Open Monday through Saturdays and closed on Sundays."></span></label><br>
+                        <input type="date" @bind="reservationDate" required>
+                    </div>
+                    <div class="reservationTime">
+                        <label class="bi bi-clock-fill"> Reservation Time <span class="bi bi-info-circle" title="Opening times are 7AM - 9PM."></span></label><br>
+                        <input type="time" @bind="reservationTime" required>
+                    </div>
+                </div>
+                <div class="numberGuests">
+                    <label class="bi bi-people-fill"> Number of Guests</label><br>
+                    <select @bind="numberOfGuests" class="form-select">
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                    </select><br>
+                </div>
+                <div class="additionalNotes">
+                    <label class="bi bi-pencil-fill"> Additional Notes</label><br>
+                    <textarea class="form-control" placeholder="Enter Additional Notes for Reservation..." @bind="custAdditionalNotes"></textarea>
+                </div>
+                <br>
+
+           
+                @if (formErrorOccurs) {
+                    <p>@displayFormErrorText()</p>
+                }
+
+                <button id="submitButton" type="button" class="btn-primary bi bi-person-fill-add" @onclick="addReservation"> Create Reservation</button>
+                <button id="changePageButton" type="button" class="btn-primary bi bi-door-open-fill" @onclick="navigateToReserveList"> Return to Reservation List</button>
+            </form>
+        </div>
+     </div>
+</body>
+@code {
+    string custFirstName = "";
+    string custLastName = "";
+    string custEmailAddress = "";
+    string custPhoneNumber = "";
+    int reserveID = new Random().Next(1, 10000);
+    DateOnly reservationDate = DateOnly.FromDateTime(DateTime.Now);
+    TimeOnly reservationTime = TimeOnly.MinValue;
+    int numberOfGuests = 1;
+    string custAdditionalNotes = "";
+
+    //Form Error
+    Boolean formErrorOccurs = false;
+
+    public void addReservation() {
+        Console.WriteLine($"{reservationDate}, {reservationTime}");
+        if (verifyForm()) {
+            CustomerReservation c = new CustomerReservation(custFirstName, custLastName, custEmailAddress, custPhoneNumber, reserveID, reservationDate, reservationTime, numberOfGuests, custAdditionalNotes);
+            CustomerStorage.customers.Add(c);
+            Console.WriteLine("Form correctly submitted");
+            //reservationCount++;
+            //reposition();
+            navigateToReserveList();
+        } else {
+            formErrorOccurs = true;
+            displayFormErrorText();
+        }
+    }
+
+    public Boolean verifyForm() //Verify if the form has no invalid inputs.
+    {
+        //Check if fName and lastName are empty, verify format of email, check valid date (select for present date)
+        //check for valid time, (time in the future)
+        if (custFirstName.Length <= 0 || custLastName.Length <= 0 || !verifyEmail(custEmailAddress) || !verifyPhoneNumber(custPhoneNumber) || !verifyDateTime()) {
+            return false;
+        }
+        //return true;
+        return true;
+    }
+
+
+    public string displayFormErrorText() {
+        List<string> errorStrings = new List<string>();
+        string result = "ERROR: You must ensure the values are valid: ";
+
+
+        //IF STATEMENTS TO ADD & FOR LOOPS
+        if (custFirstName.Length <= 0) {
+            errorStrings.Add("First Name");
+        }
+
+        if (custLastName.Length <= 0) {
+            errorStrings.Add("Last Name");
+        }
+
+        if (!verifyEmail(custEmailAddress)) {
+            errorStrings.Add("Email");
+        }
+
+        if (!verifyPhoneNumber(custPhoneNumber)) {
+            errorStrings.Add("Phone Number");
+        }
+
+        if (!verifyDateTime()) {
+            errorStrings.Add("Date/Time (Closed on Sundays & check valid opening hours.)");
+        }
+
+
+        if (errorStrings.Count > 1) {
+            for (int i = 0; i < errorStrings.Count; i++) { //Lists all errors.
+                result += errorStrings[i];
+                if (i == errorStrings.Count - 2) {
+                    result += " & ";
+                } else if (i < errorStrings.Count - 1) {
+                    result += ", ";
+                }
+            }
+        } else if (errorStrings.Count == 1) {
+            result += errorStrings[0];
+        } else {
+            result = "";
+        }
+
+        //Make a list of all errors.
+        return result;
+    }
+
+    //Verify Methods for Input Forms
+    public Boolean verifyEmail(string emailAddress) {
+        //aaaa@email.com
+
+        if (emailAddress.Contains("@") && emailAddress.Contains(".") && emailAddress.IndexOf("@") > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public Boolean verifyPhoneNumber(string phoneNumber) {
+        //MUST FOLLOW: XXX-XXX-XXXX
+        if (phoneNumber.Length == 12) {
+            for (int i = 0; i < phoneNumber.Length; i++) {
+                if (!(char.IsDigit(phoneNumber[i]) || phoneNumber.IndexOf('-') == 3 || phoneNumber.IndexOf('-') == 7)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+        return false;
+    }
+
+
+    public Boolean verifyDateTime() {
+        DateOnly convertDateFromStr = DateOnly.Parse(reservationDate + "");
+        TimeOnly convertTimeFromStr = TimeOnly.Parse(reservationTime + "");
+        DateOnly dateToday = DateOnly.FromDateTime(DateTime.Now);
+        TimeOnly timeNow = TimeOnly.FromDateTime(DateTime.Now);
+
+        Boolean dateTodayCondition = ((convertDateFromStr.Month == dateToday.Month) && (convertDateFromStr.Day == dateToday.Day) && (convertDateFromStr.Year == dateToday.Year) && (convertTimeFromStr >= timeNow));
+        Boolean futureDateCondition = ((convertDateFromStr.Month > dateToday.Month) || (convertDateFromStr.Day > dateToday.Day) || (convertDateFromStr.Year > dateToday.Year));
+        Boolean checkHours = (convertTimeFromStr.Hour >= 7 && convertTimeFromStr.Hour <= 21);
+
+        if ((dateTodayCondition || futureDateCondition) && checkHours && convertDateFromStr.DayOfWeek != DayOfWeek.Sunday) {
+            return true;
+        }
+
+        return false;
+    }
+
+    void navigateToReserveList() {
+        navManager.NavigateTo("/Mikes-CuisineMania/reservationPage");
+    }
+}

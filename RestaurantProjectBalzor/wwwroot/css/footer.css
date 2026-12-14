@@ -1,0 +1,29 @@
+﻿.ViewMenuBanner {
+    margin-top: 8%;
+    background-color: black;
+    padding: 4%;
+    text-align: center;
+    color: white;
+}
+
+    .ViewMenuBanner h1 {
+        margin-top: 2.5%;
+    }
+
+
+.viewMenuBannerButtons button {
+    margin-top: 2.5%;
+    font-size: larger;
+    padding: 15px;
+    border-radius: 0.5rem;
+    background-color: green;
+    color: white;
+    margin-right: 6%;
+    margin-left: 6%;
+    border: none;
+}
+
+    .viewMenuBannerButtons button:hover {
+        cursor: pointer;
+        background-color: darkgreen;
+    }

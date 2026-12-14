@@ -1,0 +1,134 @@
+﻿@page "/Mikes-CuisineMania/reservationPage"
+@rendermode InteractiveWebAssembly
+@inject NavigationManager navManager;
+@inject RestaurantProjectBalzor.NavigationObjectState navState;
+<link rel="stylesheet" href="/css/reservationForm.css" />
+
+<head>
+    <PageTitle>Reservations</PageTitle>
+    <meta name="robots" content="noindex,nofollow" />
+</head>
+
+<body>
+    <div class="container-xxl">
+        <div class="headerContainer">
+            <h1><u>-=Reservation List=-</u></h1>
+            <h3>Search for an active reservation booked inside the restaurant. Book a table today! 
+                <br>Don't wait, we have a limited spots for reservation!
+            </h3>
+            <!--A user can search for a customer's reservation by a customer's name.-->
+            <input type="text" placeholder="Enter Name..." @bind="searchName"/>
+            <button id="searchButton" type="button" class="btn btn-primary bi bi-search" @onclick="FilterName"> Search</button>
+            <button id="formButton" type="button" @onclick="navigateCreateReservation" class="btn btn-primary bi bi-person-plus-fill"> Create</button>
+        </div>
+
+        <h3 style="font-size: 25px">Search Results: @filterReservations.Count</h3>
+        <hr />
+        <div class="listReservationsContainer">
+            @if (filterReservations.Count > 0) {
+                <div class="reservationResults">
+                    <!--Iterate through all customers from the static list and display it.-->
+                    @for (int i = 0; i < filterReservations.Count; i++) {
+                        int index = i;
+                        var item = filterReservations[i];
+                        <div class="reservationData">
+                            <h2><u>@item.firstName @item.lastName</u></h2>
+                            <p>ID#: @item.reservationID</p>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-telephone-fill" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z" />
+                            </svg> : @item.phoneNumber<br>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-calendar-fill" viewBox="0 0 16 16">
+                                <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5h16V4H0V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5" />
+                            </svg> : @item.reservationDate<br>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-clock-fill" viewBox="0 0 16 16">
+                                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                            </svg> : @item.reservationTime<br>
+                            <button id="viewReservationButton" class="bi bi-person-fill" type="button" @onclick="() => navigateToReservation(allReservations[index].reservationID.ToString(), allReservations[index].itemPosition)"> View</button>
+                            <button id="editReservationButton" class="bi bi-pencil-fill" type="button" @onclick="() => editReservation(allReservations[index].reservationID.ToString(), allReservations[index].itemPosition)"> Edit</button>
+                            <button id="removeReservationButton" class="bi bi-trash3-fill" type="button" @onclick="() => removeReservation(allReservations[index].combineNames())"> Remove</button>
+                        </div>
+                    }
+                </div>
+            }else if(allReservations.Count > 0 && filterReservations.Count <= 0) { 
+                <!--If there are customers in the list, but aren't any reservations based on the user's search criteria.-->
+                <div class="noReservationMessage">
+                    <h1>No Results Found</h1>
+                    <p>No search results are found with your given criteria. Ensure that you have typed a name correctly for more search results.</p>
+                </div>
+            }else
+            {
+                <!--If there are no reservations booked at all.-->
+                <div class="noReservationMessage">
+                    <h1>No Reservations Booked</h1>
+                    <p>There are currently no reservations listed. Book a table today to secure a spot!</p>
+                </div>
+            }
+        </div>
+    </div>
+ </body>
+@code {
+
+    //Lists
+    static List<CustomerReservation> allReservations = CustomerStorage.customers; //List to store all reservation of customers.
+    static List<CustomerReservation> filterReservations = allReservations.ToList(); //List to store reservations of customers based on the user's search criteria.
+    int reservationCount = allReservations.Count;
+
+    //Search Bar values
+    string searchName = string.Empty;
+    int searchReturned = 0;
+
+    protected override void OnInitialized()
+    {
+        FilterName();
+        reposition();
+    }
+
+    //Method for the user to filter by name.
+    public void FilterName()
+    {
+        filterReservations.Clear();
+
+        filterReservations = allReservations.Where(p => p.combineNames().ToUpper().Contains(searchName.ToUpper())).ToList();
+        searchReturned = filterReservations.Count;
+    }
+
+    //Method to remove a customer's reservation from the static list.
+    public void removeReservation(string reservationName)
+    {
+        filterReservations.Clear();
+        allReservations.RemoveAll(p => p.combineNames().ToUpper().Contains(reservationName.ToUpper()));
+        FilterName();
+        searchReturned = filterReservations.Count;
+        reposition();
+    }
+
+    //Method used to reposition all object's item position to fix incorrect index locations.
+    public void reposition()
+    {
+        for (int i = 0; i < filterReservations.Count; i++) {
+            filterReservations[i].itemPosition = i;
+            allReservations[i].itemPosition = i;
+        }
+    }
+
+    void navigateToReservation(string resID, int objectPosition)
+    {
+        //We must get the location of the object we're looking for in the list and send it to resID page when loading the page.
+        navState.CustomerReservation = allReservations[objectPosition]; 
+        navManager.NavigateTo($"/Mikes-CuisineMania/reservationPage/{resID}");
+    }
+
+    void editReservation(string resID, int objectPosition)
+    {
+        //Selects the object and its location to visit the page of where the user can edit its reservation.
+        navState.CustomerReservation = allReservations[objectPosition];
+        navManager.NavigateTo($"/Mikes-CuisineMania/editReservation/{resID}");
+    }
+
+    void navigateCreateReservation()
+    {
+        //A user is sent to a page to create a reservation and add it to the static list.
+        navManager.NavigateTo("/Mikes-CuisineMania/createReservation");
+    }
+
+}

@@ -1,0 +1,250 @@
+﻿body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+button {
+    border-color:black;
+}
+
+h1, h3{
+    color:green;
+}
+
+/*Title of Food Header*/
+.titleFood {
+    text-align: center;
+    background-color: gainsboro;
+    color: black;
+    padding: 25px;
+    width: calc(100% / 1.25);
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 1.5rem;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+
+/*FoodAndFacts Container*/
+.foodAndFacts {
+    display: flex;
+    flex-direction: row;
+    padding: 8vh;
+    background-color: rgb(243, 243, 243);
+    margin-top: 2.5%;
+}
+
+.foodFactsContainer {
+    width: 500px;
+    font-size: 25px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bulletFacts li{
+    list-style-type: none;
+}
+
+.imagePhotoContainer img {
+    width: 325px;
+    border-radius: 1.5rem;
+    margin-left: 125px;
+    margin-right: auto;
+}
+
+
+.theButtons {
+    margin-left:3.75dvh;
+}
+
+.foodFactsContainer button {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 25px;
+    padding: 10px;
+    border-radius: 0.5rem;
+}
+
+    .foodFactsContainer button:hover {
+        cursor: pointer;
+    }
+
+.foodFactsContainer h3 {
+    color: black;
+}
+
+#saveButton {
+    background-color: gold;
+    color: black;
+}
+
+    #saveButton:hover {
+        background-color: goldenrod;
+    }
+
+#unsaveButton {
+    background-color: red;
+    color: white;
+}
+
+    #unsaveButton:hover {
+        cursor: pointer;
+        background-color: darkred;
+    }
+
+#returnButton {
+    background-color: white;
+    color:black;
+}
+
+    #returnButton:hover {
+        background-color: lightgrey;
+    }
+
+#bottomText {
+    font-size: 15px;
+}
+
+/*Ingredients Used*/
+.ingredientsContainer {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 20px;
+    margin-bottom: 5%;
+}
+
+.ingredientCard {
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    border-radius: 0.75rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top:1rem;
+    transform: scale(1);
+    transition: 0.5s;
+    text-align:center;
+}
+
+.ingredientCard:hover {
+    transform: scale(1.05);
+    transition:0.5s;
+}
+
+.ingredientCard p {
+    text-align: center;
+    font-size:18px;
+}
+
+.ingredientCard img {
+    width: 150px;
+}
+
+/*Cooking Instructions Box*/
+.cookingInstructionsContainer {
+}
+
+.cookingInstructionsContainer li {
+    padding: 7px;
+}
+
+
+/*Watch Video Container*/
+.watchVideoContainer {
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+    padding:50px;
+    background-color: lightgray;
+    font-size: 18px;
+}
+
+.textBox {
+    margin-left:2.5dvh;
+}
+
+/*Loading*/
+.loadingCircle {
+    text-align: center;
+    font-size: large;
+    margin-top: 30dvh;
+}
+
+    .loadingCircle img {
+        width: 175px;
+        height: 175px;
+        margin-bottom:3dvh;
+    }
+
+/*Error Screen*/
+.notFoundSection {
+    text-align: center;
+    margin-top: 10%;
+}
+
+    .notFoundSection img {
+        width: 90px;
+        height: 175px;
+    }
+
+    .notFoundSection button {
+        font-size: x-large;
+        padding: 8px;
+        border-radius: 0.5rem;
+        background-color: rgb(49, 169, 209);
+        color: white;
+    }
+
+        .notFoundSection button:hover {
+            cursor: pointer;
+            background-color: rgb(36, 140, 175);
+        }
+
+.ViewMenuBanner h1{
+    color: white;
+}
+
+@media (max-width:640px) {
+    .foodFactsContainer {
+        margin-left:-70px;
+        font-size:large;
+    }
+
+    .foodAndFacts {
+        flex-direction: column;
+    }
+
+    .foodAndFacts h3 {
+        margin-left:-50vw;
+    }
+
+    .foodAndFacts button {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 15px;
+        padding: 10px;
+        border-radius: 0.5rem;
+    }
+
+    .foodAndFacts img {
+        margin-bottom:5vh;
+        margin-left:0vh;
+        margin-right:auto;
+        max-width:100%;
+        height:auto;
+    }
+
+    .watchVideoContainer {
+        flex-direction: column;
+    }
+
+    .videoBox {
+        margin-left:-3dvh;
+        margin-right:auto;
+    }
+
+        .videoBox iframe {
+            max-width:100%;
+            height: 50vw;
+        }
+}

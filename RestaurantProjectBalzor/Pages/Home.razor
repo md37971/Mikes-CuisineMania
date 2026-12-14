@@ -1,0 +1,142 @@
+﻿@page "/"
+@page "/Mikes-CuisineMania/home"
+@using System;
+@using System.Net.Http.Json;
+@rendermode InteractiveWebAssembly
+@inject NavigationManager navManager;
+
+<head>
+    <PageTitle>Home</PageTitle>
+</head>
+
+<body>
+    <!--Intro Container with a hero image.-->
+    <div class="container-xxl">
+        <div class="introContainer">
+            <div class="sideLeft">
+                    <h2>Welcome to Mike's CuisineMania!</h2>
+                    <br />
+                    <h5>Home to our dishes, but are also homed from different countries! Enjoy a wide variety of dishes from different cultures and styled dishes from all over the world!<br />Explore our menu and book a table today!</h5>
+                    <button class="btn btn-primary bi bi-book-fill" id="introViewMenu" @onclick="navigateFullMenu"> View Our Menu</button>
+                    <button class="btn btn-primary bi bi-clipboard2-check-fill" @onclick="navigateToReservation"> Book a Reservation</button>
+            </div>
+        </div>
+
+        <!--Describes an introduction to Mike's Cuisine.-->
+        @if (foodList.Count > 0) {
+            <h1 style="margin-top: 2.5%; text-align: center;">Hello There!👋</h1>
+            <hr class="hrClass" id="hr1" />
+            <div class="welcomeSection">
+                <div class="welcomeImage">
+                    <img src="../images/openImage.jpg" />
+                </div>
+                <div class="welcomeText">
+                    <h2>Enjoy Unique Cultural Dishes!</h2>
+                    <p>Inside Mike's CuisineMania, we strive to perfect our dishes to fully represent the style that it was made in its origin country. We wish to make it easily accessbile for our customers to enjoy these unique dishes in the comfort of our restaurant from are all around the world. We want to inspire our customers to visit their countries after tasting our dish to learn more about the cultural backgrounds of their visit!</p>
+                    <p>We have dishes from several countries that we represent inside our restaurant which includes the United States, Mexico, Brazil, Vietnam, and so many other countries! The amount of dishes from different countries can be overwhelming, but it's a great way to explore cuisines from different countries! Take a look at our menu today!</p>
+                </div>
+            </div>
+        }
+
+        <!--For each iteration of the Meals static list, display the first six meals and its properties.-->
+        @if(foodList.Count > 0)
+        {
+            var selectedRandomItem = foodList[MealItem.randomLocation];
+            <div class="mealOfDayContainer">
+                <h2>Meal Of the Day!</h2>
+                <h2><u>@selectedRandomItem.strMeal</u></h2>
+                <hr class="hrClass" id="hr3" />
+                <div class="mealOfDay">
+                    <div class="mealDayImage">
+                        <img src="@selectedRandomItem.strMealThumb"/>
+                    </div>
+                    <div class="mealText">
+                        <ul class="mealInfoList">
+                            <li class="bi bi-check-square-fill"> Meal ID: @selectedRandomItem.idMeal</li>
+                            <li class="bi bi-bookmark-fill"> Category: @selectedRandomItem.strCategory</li>
+                            @if (selectedRandomItem.strArea != null) {
+                                <li class="bi bi-compass-fill"> Known Area: @selectedRandomItem.strArea</li>
+                            }else
+                            {
+                                <li class="bi bi-compass-fill"> Known Area: Unknown</li>
+                            }
+                            <li class="bi bi-pin-map-fill">Country Origin: @selectedRandomItem.strCountry</li>
+                            @if (selectedRandomItem.strTags == null) {
+                                <li class="bi bi-tag-fill">Tags: None</li>
+                            } else {
+                                <li class="bi bi-tag-fill">Tags: @selectedRandomItem.listTags(selectedRandomItem.strTags)</li>
+                            }
+                        </ul>
+                        <button class="btn btn-primary bi bi-book-fill" @onclick="() => navigateToFoodItem(foodList[MealItem.randomLocation].idMeal)"> View Meal</button>
+                    </div>
+                </div>
+            </div>
+        
+    }
+
+    <!--Randomly select a meal from the static list as a meal favorite.-->
+    @if(foodList.Count > 0)
+    {
+        <h1 style="margin-top: 5%; text-align: center;">Here are our customer top favorites:</h1>
+        <hr class="hrClass" id="hr2" />
+    }
+
+    <div class="selectedPicksContainer">
+        @if(foodList.Count > 0){
+            @for (int i = 0; i < homeMenuItems; i++) {
+                int index = i;
+                <div class="foodCard">
+                    <img src=@foodList[index].strMealThumb>
+                    <h5>@foodList[index].trimFoodName(foodList[index].strMeal)</h5>
+                    <button class="btn btn-primary bi bi-book-fill" @onclick="() => navigateToFoodItem(foodList[index].idMeal)"> View Meal</button>
+                </div>
+                     
+            }
+        } else
+        {
+            <!--If no meals currently exist, display a loading screen.-->
+            <div class="loadingCircle">
+                <img src="../images/loadingCircle.gif">
+                <h1>Loading...</h1>
+                <p>WARNING: Leaving this page while loading will result in an incomplete amount of foods to show!</p>
+            </div>
+        }
+    </div>
+
+    <!--Footer banner for more navigation.-->
+    @if(foodList.Count > 0) {
+        <div class="ViewMenuBanner">
+            <h1>Do our favorites apetitze you?</h1>
+            <h1>Visit our full menu or book a reservation today!</h1>
+            <div class="viewMenuBannerButtons">
+                <button class="btn btn-primary bi bi-book-fill" @onclick="navigateFullMenu"> View Our Menu</button>
+                <button class="btn btn-primary bi bi-clipboard2-check-fill" @onclick="navigateToReservation"> Book a Reservation</button>
+                <button class="btn btn-primary bi bi-question-lg" @onclick="() => navigateToFoodItem(foodList[randomFoodItem].idMeal)"> I'm feeling lucky!</button>
+            </div>
+        </div>
+    }
+    </div>
+</body>
+
+@code {
+    //Static list to iterate fetched meals.
+    static List<MealItem> foodList = MealStorage.meals.ToList();
+    int homeMenuItems = 6;
+    int randomFoodItem = new Random().Next(0, MealLoadService.numToList);
+
+    //Methods to navigate to locations website.
+    void navigateToFoodItem(string foodId)
+    {
+        navManager.NavigateTo($"/Mikes-CuisineMania/selectedMeal/{foodId}");
+    }
+
+    void navigateFullMenu()
+    {
+        navManager.NavigateTo("/Mikes-CuisineMania/fullMenu");
+    }
+
+    void navigateToReservation()
+    {
+        navManager.NavigateTo("/Mikes-CuisineMania/reservationPage");
+    }
+}

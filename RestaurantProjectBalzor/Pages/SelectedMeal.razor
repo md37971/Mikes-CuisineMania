@@ -1,0 +1,247 @@
+﻿@page "/Mikes-CuisineMania/selectedMeal/{foodId}"
+@inject NavigationManager navManager;
+
+<head>
+    @if(foodItemDict.Count > 0)
+    {
+        <PageTitle>@foodItemDict[0].meals[0].strMeal</PageTitle>
+    }else
+    {
+        <PageTitle>Loading Meal...</PageTitle>
+    }
+
+    <meta name="robots" content="noindex,nofollow" />
+</head>
+
+<body>
+
+    <!--This page is where a user can fetch a meal by its ID from the API and display information about the meal on the page-->
+    <div class="container-xxl">
+        @if (foodItemDict.Count > 0) {
+            var mealSelection = foodItemDict[0].meals[0];
+            <div class="titleFood">
+                <h1>@mealSelection.strMeal</h1>
+            </div>
+
+            <!--Meal facts section and image.-->
+            <div class="foodAndFacts">
+                <div class="imagePhotoContainer">
+                <img src="@mealSelection.strMealThumb">
+                </div>
+                <div class="foodFactsContainer">
+                    <aside class="foodFacts">
+                        <h3 style="text-align:center;"><u>Meal Facts</u></h3>
+                        <ul class="bulletFacts">
+                        <li class="bi bi-check-square-fill"> Meal ID Nunber: @foodId</li>
+                        <li class="bi bi-bookmark-fill"> Category: @mealSelection.strCategory</li>
+                            @if(mealSelection.strArea == null)
+                            {
+                            <li class="bi bi-compass-fill"> Known Area: Unknown</li>
+                            }else
+                            {
+                            <li class="bi bi-compass-fill"> Known Area: @mealSelection.strArea</li>
+                            }
+                        
+                            <li class="bi bi-pin-map-fill"> Country Origin: @mealSelection.strCountry</li>
+                            @if (mealSelection.strTags == null) {
+                                <li class="bi bi-tag-fill"> Tags: None</li>
+                            }else {
+                                <li class="bi bi-tag-fill"> Tags: @mealSelection.listTags(mealSelection.strTags)</li>
+                            }
+                        </ul>
+                        <div class="theButtons">
+                            @if (savedFoods.FindIndex(x => x.idMeal == mealSelection.idMeal) < 0) {
+                                //If food is not saved yet.
+                            <button class="btn btn-primary bi bi-star-fill" id="saveButton" @onclick="saveFoodItem"> Save Meal</button>
+                            }else
+                            {
+                                //If food is already saved.
+                            <button class="btn btn-primary bi bi-star-half" id="unsaveButton" @onclick="() => unsaveFoodItem(mealSelection.strMeal)"> Unsave Meal</button>
+                            }
+                            <button class="btn btn-primary bi bi-door-open" id="returnButton" @onclick="navigateFullMenu"> Return to Menu</button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!--Ingredients of the meal and its measurements.-->
+            <br>
+            <h3><u>Ingredients Used & Usage/Notes</u></h3>
+            <div class="ingredientsContainer">
+                @foreach (var key in mealSelection.ingredientsList()) {
+                    @if(key.Key.Length > 0 && key.Value.Length > 0) {
+                        <div class="ingredientCard">
+                            <img src="@mealSelection.strToItemLinkName(key.Key)" onerror="this.src='../images/noImageFound.png'" />
+                            <p><b><u>@key.Key</u></b></p>
+                            <p>@key.Value</p>
+                        </div>
+                   }
+                }
+            </div>
+        
+            <!--Cooking instructions of the meal.-->
+            <div class="cookingInstructionsContainer">
+                <h3><u>Cooking Instructions</u></h3>
+                @for(int i = 0; i < instStrip.Length;i++)
+                {
+                    <p>@instStrip[i]</p>            
+                }
+            </div>
+            <br>
+
+            <!--Display a youtube video of cooking the meal if given.-->
+            if(!string.IsNullOrWhiteSpace(mealSelection.strYoutube)) {
+                <div class="watchVideoContainer">
+                    <div class="textBox">
+                        <h2>Feeling stuck on the ingredients?</h2>
+                        <p>Click on the following video for a visual demonstration on how to cook this recipe.</p>
+                    </div>
+                    <div class="videoBox">
+                        <iframe width="520" height="315"
+                                src=@mealSelection.validYTLink(mealSelection.strYoutube) allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            }
+
+
+            //Provide a date of when the information is last updated and a link to the recipe source.
+            if (!string.IsNullOrWhiteSpace(mealSelection.dateModified)) {
+                <p id="bottomText">Information Last Updated: <b>@mealSelection.convertToDate(mealSelection.dateModified)</b></p>
+            }else
+            {
+                <p id="bottomText">Information Last Updated: <b>*No Date Provided*</b></p>
+            }
+            @if (!string.IsNullOrWhiteSpace(mealSelection.strSource)) {
+                <p id="bottomText">Recipe Source: <a href="@mealSelection.strSource">View Source</a></p>
+            }
+
+            <!--Footer banner for navigation.-->
+            <div class="ViewMenuBanner">
+                <h1>Want to see all of our dishes?</h1>
+                <h1>You can visit our menu page to see our full menu!</h1>
+                <div class="viewMenuBannerButtons">
+                    <button class="btn btn-primary bi bi-book-fill" @onclick="navigateFullMenu" target="_blank"> View Our Menu</button>
+                </div>
+            </div>
+        }else
+        {
+            <!--If the food exists, display a loading screen while the user waits.-->
+            if(foodExists) {
+                <div class="loadingCircle">
+                    <img src="https://cdn.pixabay.com/animation/2023/08/11/21/18/21-18-05-265_512.gif">
+                    <h1>Loading...</h1>
+                </div>
+            }else { //if foodID doesn't exist in the JSON DB.
+                <div class="notFoundSection">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Red_question_mark.svg/960px-Red_question_mark.svg.png">
+                    <h1>Unfortunately, we're not serving the meal you're looking for.</h1>
+                    <p>
+                        It seems like you tried to visit a Meal ID URL that doesn't exist in the database. You can visit each meal page individually
+                        in the 'Menu' page or type in a valid ID number that exists in the meal database in the URL.
+                    </p>
+                    <button class="btn btn-primary bi bi-door-open" @onclick="navigateHome"> Return Home</button>
+                </div>
+            }
+        }
+    </div>
+</body>
+
+@code {
+
+    [Parameter] public string foodId { get; set; } //Gets current food ID for page.
+    Boolean foodExists = true;
+
+    //JSON Contents
+    List<Meal> foodItemDict = new List<Meal>();
+    string[] instStrip;
+
+    //Saved Foods List
+    List<SavedItem> savedFoods = MealStorage.savedMeals;
+
+    protected override async Task OnInitializedAsync()   {
+        try { //Attempt to load the food from the API by its meal ID.
+            await getFoodItemDB(foodId);
+
+            if (foodExists) {
+                instStrip = stripInstructions(foodItemDict[0].meals[0].strInstructions);
+            }
+
+        } catch (Exception e) { //Fails if the meal ID doesn't exist from the API.
+            foodExists = false;
+            Console.WriteLine("An error has occurred.");
+        }
+    }
+
+    async Task getFoodItemDB(string foodID)
+    { //Fetches the meal from the API and stores it in a dictionary to display in the webpage.
+        try
+        {
+            string APIURL = $"https://www.themealdb.com/api/json/v1/1/lookup.php?i={foodID}";
+            HttpClient client = new HttpClient();
+            Meal messageFetch = await client.GetFromJsonAsync<Meal>(APIURL);
+
+            if(messageFetch.meals != null)
+            {
+                Console.WriteLine($"Item Page: Fetched {messageFetch.meals[0].strMeal}");
+                foodItemDict.Add(messageFetch);
+
+            }else
+            {
+                Console.WriteLine("Item Page: Failed to fetch.");
+                foodExists = false;
+            }
+            client.DefaultRequestHeaders.Add("Accept-Language", "en-us");
+
+        }catch(HttpRequestException e)
+        {
+            Console.WriteLine("ERROR: Failed to fetch from API - " + e);
+        }
+    }
+
+    void navigateFullMenu()
+    {
+        navManager.NavigateTo("/Mikes-CuisineMania/fullMenu");
+    }
+
+    string[] stripInstructions(string instructions)
+    {
+        if(instructions.Contains("\n"))
+        {
+            instStrip = instructions.Split("\n");
+        }else
+        {
+            instStrip = new string[1];
+            instStrip[0] = instructions;
+        }
+
+        return instStrip;
+    }
+
+    //When a meal is saved, create an object in the SavedItem class to store in a dictionary of saved meals.
+    void saveFoodItem()
+    {
+        var selectedMeal = foodItemDict[0].meals[0];
+        string saveIDMeal = selectedMeal.idMeal;
+        string saveStrMeal = selectedMeal.strMeal;
+        string saveStrMealThumb = selectedMeal.strMealThumb;
+        string saveStrCategory = selectedMeal.strCategory;
+        string saveCurrentDate = DateTime.Now.ToShortDateString();
+        string saveCurrentTime = DateTime.Now.ToShortTimeString();
+
+        SavedItem s = new SavedItem(saveIDMeal, saveStrMeal, saveStrMealThumb, saveStrCategory, saveCurrentDate, saveCurrentTime);
+        savedFoods.Add(s);
+    }
+
+    //Unsave a meal through the selected meal page.
+    void unsaveFoodItem(string foodName)
+    {
+        savedFoods.RemoveAll(p => p.strMeal.Contains(foodName));
+    }
+
+    void navigateHome()
+    {
+        navManager.NavigateTo("/Mikes-CuisineMania/home");
+    }
+
+}

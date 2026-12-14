@@ -1,0 +1,285 @@
+﻿body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif !important;
+}
+
+h1,h2 {
+    color:green;
+}
+
+/* Intro Container CSS*/
+.introContainer {
+    display: flex;
+    flex-direction: row;
+    background-image: linear-gradient( rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(../images/homeMenuImage.png); /*Credit: https://images.pexels.com/photos/31249590/pexels-photo-31249590.jpeg */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 100px;
+}
+
+.sideLeft {
+    width:85%;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.sideLeft h2 {
+    color:white;
+}
+
+.introContainer h2 {
+    font-size: 45px;
+}
+
+.introContainer h5 {
+    color: white;
+    font-size: 20px;
+}
+
+.introContainer button {
+    font-size:large;
+    padding: 15px;
+    border-radius: 0.5rem;
+    background-color: green;
+    color: white;
+    margin-top: 2.5%;
+    margin-right: 6%;
+    border:none;
+}
+
+.introContainer button:hover {
+    cursor: pointer;
+    background-color: darkgreen;
+}
+
+.hrClass {
+    border: 2px solid green;
+    border-radius: 0.5rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#hr1{
+  width:450px;
+}
+
+#hr2{
+    width:300px;
+}
+
+#hr3 {
+    width:300px;
+}
+
+/*Meal of the day*/
+.mealOfDay {
+    display: flex;
+    flex-direction: row;
+    background-color: lightgray;
+    font-size:x-large;
+    padding:5%;
+}
+
+.mealOfDayContainer h2 {
+    font-size:38px;
+    text-align:center;
+}
+
+.mealOfDay img {
+    width:30vw;
+    border-radius:1rem;
+    margin-left:5vw;
+    text-align:center;
+}
+
+.mealOfDay ul {
+    list-style:none;
+}
+
+.mealText {
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.mealText button{
+    font-size:x-large;
+    margin-left:4.5vh;
+    padding: 10px;
+    border-radius: 0.75rem;
+    background-color:green;
+}
+
+.mealText button:hover {
+    cursor:pointer;
+    background-color:darkgreen;
+}
+
+
+/*Welcome Section*/
+.welcomeSection {
+    display:flex;
+    flex-direction: row;
+    margin-top:2.5%;
+    margin-bottom:8%;
+    padding-top:1%;
+}
+
+.welcomeSection h2 {
+    text-align:center;
+    margin-bottom:5%
+}
+
+    .welcomeSection img {
+        border-radius: 0.5rem;
+        width: 40vw;
+        height: 30vw;
+    }
+
+.welcomeSection p {
+    padding-left:2rem;
+    text-align:center;
+    font-size:18px;
+}
+
+
+/* Selected top picks food cards*/
+.selectedPicksContainer {
+    margin-top:2.5%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 30px;
+}
+
+.foodCard {
+    width: 350px;
+    height: auto;
+    padding-left: 25px;
+    padding-right: 25px;
+    padding-top: 1.5%;
+    padding-bottom: 1.5%;
+    text-align: center;
+    background-color: white;
+    border-radius: 1vh;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    transform: scale(1);
+    transition: 0.5s;
+}
+
+    .foodCard:hover {
+        transform: scale(1.05);
+        transition: 0.5s;
+    }
+
+.foodCard img {
+    width: 240px;
+    height: 200px;
+    border-radius: 1rem;
+}
+
+.foodCard button {
+   font-size: large;
+   padding: 15px;
+   border-radius: 0.5rem;
+   background-color: green;
+   color: white;
+ }
+
+    .foodCard button:hover {
+        cursor: pointer;
+        background-color: darkgreen;
+    }
+
+
+/*Loading*/
+.loadingCircle {
+    text-align: center;
+    font-size: large;
+    margin-top: 15dvh;
+    margin-bottom:15dvh;
+}
+
+    .loadingCircle img {
+        width: 175px;
+        height: 175px;
+        margin-bottom:3dvh;
+    }
+
+.ViewMenuBanner h1 {
+    color: white;
+}
+
+@media (max-width:640px) {
+    .sideLeft h2{
+        margin-left:-65px;
+    }
+
+    .introContainer {
+        flex-direction:column;
+    }
+
+    #hr1 {
+        width: 25dvh;
+    }
+
+    #hr2 {
+        width: 25dvh;
+    }
+
+    #hr3 {
+        width: 25dvh;
+    }
+
+}
+
+@media (max-width:750px) {
+    .introContainer button {
+        padding:10px;
+    }
+
+    .introContainer h2{
+        font-size:xx-large;
+    }
+   
+    .welcomeSection {
+        flex-direction:column;
+    }
+
+    .mealOfDay {
+        flex-direction:column;
+    }
+
+    .welcomeImage img {
+        width: 260px;
+        height:230px;
+    }
+
+    .mealOfDay img {
+        width:45vw;
+        margin-left:20%;
+    }
+
+    .foodCard {
+        width: 250px;
+    }
+
+    .foodCard img {
+        width:200px;
+    }
+}
+
+@media (max-width:950px) {
+    .welcomeSection {
+        flex-direction:column;
+    }
+
+    .welcomeSection img {
+        margin-left:calc(20vw - 10.5%);
+        margin-bottom: 10%;
+        width: 55vw;
+        height:45vw;
+    }
+}

@@ -1,0 +1,231 @@
+﻿@page "/Mikes-CuisineMania/fullMenu"
+@inject NavigationManager navManager;
+
+<head>
+    <PageTitle>Menu</PageTitle>
+    <meta name="robots" content="noindex,nofollow" />
+</head>
+
+<body>
+    <div class="container-xxl">
+        <div class="bannerContainer">
+            <div class="searchFilters">
+                <form id="radioSearchForm">
+                    <div class="searchBanner">
+                        <!--Search banner for a user to filter meals by name.-->
+                        <h1><u>-=Explore our Menu=-</u></h1>
+                        <h3>
+                            This page contains our full menu of our restaurant.
+                            <br>Use the search bar to search/filter our menu items <u>OR</u> filter by category.
+                        </h3>
+                        <div class="searchContainer">
+                            <input type="text" placeholder="Search for a menu item..." @bind="nameFilter" />
+                            <button class="btn btn-primary bi bi-search" type="button" @onclick="FilterFoodName"> Search</button>
+                        </div>
+                    </div>
+                    <!--Search filters to filter meals in the static list based on category.-->
+                    <h4>Filter by Category</h4>
+                    <input type="radio" class="btn-check" name="filter" value="ClearFilter" id="ClearFilter" autocomplete="off" @onclick="allMenuItems">
+                    <label class="btn btn-outline-danger" for="ClearFilter">Clear Filter</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterBeef" id="FilterBeef" autocomplete="off" @onclick="FilterBeef">
+                    <label class="btn btn-outline-primary" for="FilterBeef">Beef</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterBreakfast" id="FilterBreakfast" autocomplete="off" @onclick="FilterBreakfast">
+                    <label class="btn btn-outline-primary" for="FilterBreakfast">Breakfast</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterChicken" id="FilterChicken" autocomplete="off" @onclick="FilterChicken">
+                    <label class="btn btn-outline-primary" for="FilterChicken">Chicken</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterDesert" id="FilterDesert" autocomplete="off" @onclick="FilterDessert">
+                    <label class="btn btn-outline-primary" for="FilterDesert">Desert</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterGoat" id="FilterGoat" autocomplete="off" @onclick="FilterGoat">
+                    <label class="btn btn-outline-primary" for="FilterGoat">Goat</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterLamb" id="FilterLamb" autocomplete="off" @onclick="FilterLamb">
+                    <label class="btn btn-outline-primary" for="FilterLamb">Lamb</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterPasta" id="FilterPasta" autocomplete="off" @onclick="FilterPasta">
+                    <label class="btn btn-outline-primary" for="FilterPasta">Pasta</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterPork" id="FilterPork" autocomplete="off" @onclick="FilterPork">
+                    <label class="btn btn-outline-primary" for="FilterPork">Pork</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterSeafood" id="FilterSeafood" autocomplete="off" @onclick="FilterSeafood">
+                    <label class="btn btn-outline-primary" for="FilterSeafood">Seafood</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterSide" id="FilterSide" autocomplete="off" @onclick="FilterSide">
+                    <label class="btn btn-outline-primary" for="FilterSide">Side</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterStarter" id="FilterStarter" autocomplete="off" @onclick="FilterStarter">
+                    <label class="btn btn-outline-primary" for="FilterStarter">Starter</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterVegan" id="FilterVegan" autocomplete="off" @onclick="FilterVegan">
+                    <label class="btn btn-outline-primary" for="FilterVegan">Vegan</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterVegetarian" id="FilterVegetarian" autocomplete="off" @onclick="FilterVegetarian">
+                    <label class="btn btn-outline-primary" for="FilterVegetarian">Vegetarian</label>
+                    <input type="radio" class="btn-check" name="filter" value="FilterMiscellaneous" id="FilterMiscellaneous" autocomplete="off" @onclick="FilterMiscellaneous">
+                    <label class="btn btn-outline-primary" for="FilterMiscellaneous">Miscellaneous</label>
+                </form>    
+            </div>
+        </div>
+
+        <!--For each meal in the static list and selected filters, display each meal.-->
+        <h3 style="font-size: 25px">Search Results: @searchReturned</h3>
+        <hr />
+        <div class="resultContainer">
+            @if (menuList.Count > 0) {
+                <div class="foodCardResults">
+                    @for (int i = 0; i < menuList.Count; i++) {
+                        int index = i;
+                        var foodItem = menuList[index];
+                        <div class="foodCard">
+                            <img src="@foodItem.strMealThumb">
+                            <h5>@foodItem.trimFoodName(foodItem.strMeal)</h5>
+                            <!--Sends the user to its own meal page which are linked by a meal's ID number.-->
+                            <button class="btn btn-primary bi bi-book-fill" @onclick="() => navigateToItem(foodItem.idMeal)"> View Meal</button>
+                        </div>
+                    }
+                </div>
+            } else if (menuList.Count <= 0 && allMenuList.Count > 0) {
+                <!--If there are meals in the static list, but the user's search criteria has no matching meals.-->
+                <div class="noMealsMessage">
+                    <h1>No Results Found</h1>
+                    <p>There are no meals matching your selected/typed search criteria. Ensure that you have selected the correct category and typed the correct food name for more results</p>
+                </div>
+            }else
+            {
+                <!--If there are no meals in the static list when page is visted.-->
+                <div class="noMealsMessage">
+                    <h1>No Meals Found</h1>
+                    <p>There is an issue with the database loading the meals. This might be an issue with the API.</p>
+                </div>
+            }
+        </div>
+
+        <!--Footer banner for more navigation in the website.-->
+        <div class="ViewMenuBanner">
+            <h1>Can't decide on a meal?</h1>
+            <h1>We'll choose one for you!</h1>
+            <div class="viewMenuBannerButtons">
+                <button class="btn-primary bi bi-question-lg" @onclick="() => navigateRandomMeal(MealStorage.meals[randomLocation].idMeal)"> I'm feeling lucky!</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+@code {
+    static List<MealItem> menuList = MealStorage.meals; //First list to store meals that are matched based on user search critera.
+    static List<MealItem> allMenuList = menuList.ToList(); //Second list to store all meals.
+    int searchReturned = allMenuList.Count;
+    string nameFilter = string.Empty;
+    int randomLocation = new Random().Next(0, MealLoadService.numToList);
+
+    protected override void OnInitialized()
+    {
+        allMenuItems();
+    }
+
+    //Navigate the user to a selected meal.
+    void navigateToItem(string foodID)
+    {
+        navManager.NavigateTo($"/Mikes-CuisineMania/selectedMeal/{foodID}");
+    }
+
+    void navigateRandomMeal(string randomID)
+    {
+        navManager.NavigateTo($"/Mikes-CuisineMania/selectedMeal/{randomID}");
+    }
+
+    //All meal category filters based on user search/selected category from a meal's category.
+    void allMenuItems()
+    {
+        menuList.Clear();
+
+        foreach(var item in allMenuList)
+        {
+            menuList.Add(item);
+        }
+        searchReturned = menuList.Count;
+    }
+
+    void FilterBeef() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Beef")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterBreakfast()
+    {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Breakfast")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterChicken() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Chicken")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterDessert() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Dessert")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterGoat() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Goat")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterLamb() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Lamb")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterMiscellaneous() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Miscellaneous")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterPasta() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Pasta")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterPork() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Pork")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterSeafood() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Seafood")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterSide() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Side")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterStarter() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Starter")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterVegan() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Vegan")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterVegetarian() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strCategory.Equals("Vegetarian")).ToList();
+        searchReturned = menuList.Count;
+    }
+
+    void FilterFoodName() {
+        menuList.Clear();
+        menuList = allMenuList.Where(p => p.strMeal.ToUpper().Contains(nameFilter.ToUpper())).ToList();
+        searchReturned = menuList.Count;
+    }
+}

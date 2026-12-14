@@ -1,0 +1,132 @@
+﻿/*Header Container*/
+.headerContainer {
+    background-image: linear-gradient( rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(../images/tableReserveImage.jpg); /*Credit: https://images.pexels.com/photos/67468/pexels-photo-67468.jpeg */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 5dvh;
+}
+
+    .headerContainer input[type=text] {
+        width: 30vw;
+        height: 2.5rem;
+        border-radius: 0.5rem;
+        font-size: large;
+    }
+
+    .headerContainer input[type=text]:focus {
+        border-color: dodgerblue;
+        box-shadow: 0 0 0 0.15rem dodgerblue;
+        outline: none;
+    }
+
+#searchButton{
+    padding: 10px;
+    font-size: large;
+    border-radius: 0.5rem;
+    color: white;
+}
+
+    #searchButton:hover {
+        cursor: pointer;
+    }
+
+#formButton {
+    padding: 10px;
+    font-size: large;
+    border-radius: 0.5rem;
+    background-color: green;
+    color: white;
+    border:none;
+}
+
+    #formButton:hover {
+        cursor: pointer;
+        background-color: darkgreen;
+    }
+
+
+
+/*Reservation Data*/
+.reservationResults {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+hr {
+    border: 2px solid gray;
+    border-radius: 0.5rem;
+}
+
+
+.reservationData {
+    width: 350px;
+    height: auto;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    transform: scale(1);
+    transition: 0.5s;
+}
+    .reservationData:hover {
+        transform: scale(1.05);
+        transition: 0.5s;
+    }
+
+    .reservationData h2 {
+        text-align: center;
+    }
+
+    .reservationData p {
+        text-align: center;
+        color: gray;
+    }
+
+    /*reservationData button*/
+    #viewReservationButton {
+        color: white;
+        margin-top: 5%;
+        padding: 10px;
+        font-size: large;
+        background-color: rgb(49, 169, 209);
+        border-radius: 0.5rem;
+        margin-bottom:0.25rem;
+    }
+
+    #viewReservationButton:hover {
+        background-color: rgb(36, 140, 175);
+        color: white;
+        cursor: pointer;
+    }
+
+
+#removeReservationButton {
+        color:white;
+        padding:10px;
+        background-color: red;
+        border-radius:0.35rem;
+    }
+
+    #removeReservationButton:hover {
+        background-color:darkred;
+        cursor:pointer;
+    }
+
+#editReservationButton {
+    color:white;
+    padding:10px;
+    background-color:green;
+    border-radius:0.35rem;
+    margin-bottom:0.25rem;
+}
+
+    #editReservationButton:hover {
+        background-color:darkgreen;
+        cursor:pointer;
+    }

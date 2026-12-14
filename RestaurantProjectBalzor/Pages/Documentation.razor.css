@@ -1,0 +1,72 @@
+﻿body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.container {
+    width: 70vw;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 18px;
+}
+
+    .container h1 {
+        text-align: center;
+        color: green;
+    }
+
+    .container hr {
+        border: 3px solid green;
+        border-radius: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+#hr1 {
+    width: 10vw;
+    margin-bottom: 3.5%;
+}
+
+.titleHeader {
+    text-align: center;
+    background-color: gainsboro;
+    color: black;
+    padding: 25px;
+    width: 70vw;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 1.5rem;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    margin-bottom:5%;
+}
+
+.technologyStack {
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+
+.additionalNotes {
+    margin-top: 3.5%;
+    text-align: center;
+}
+
+.stackTable th, td {
+    padding: 8px;
+}
+
+.credits {
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+
+#hr2 {
+    width: 2.5vw;
+    margin-bottom: 3.5%;
+}
+
+.creditsTable th, td {
+    padding: 8px;
+}
+
+a:visited {
+    color: rgb(0, 113, 193)
+}

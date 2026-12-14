@@ -1,0 +1,26 @@
+﻿body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.notFoundSection {
+    text-align: center;
+    margin-top: 10%;
+}
+
+    .notFoundSection img {
+        width: 90px;
+        height: 175px;
+    }
+
+    .notFoundSection button {
+        font-size: x-large;
+        padding: 8px;
+        border-radius: 0.5rem;
+        background-color: rgb(49, 169, 209);
+        color: white;
+    }
+
+        .notFoundSection button:hover {
+            cursor: pointer;
+            background-color: rgb(36, 140, 175);
+        }

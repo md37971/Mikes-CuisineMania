@@ -1,0 +1,140 @@
+﻿@page "/Mikes-CuisineMania/aboutRestaurant"
+@inject NavigationManager navManager;
+
+<head>
+    <PageTitle>About Us</PageTitle>
+    <meta name="robots" content="noindex,nofollow" />
+</head>
+
+<body>
+    <!--Webpage to display fictional imformation about the restaurant.-->
+    <div class="container-xxl">
+        <div class="aboutUsHeader">
+            <h1>About Us</h1>
+        </div>
+
+        <div class="restaurantContainer">
+            <h1>Our Story</h1>
+            <hr />
+            <div class="aboutRestaurantInfo">
+                <div class="restaurantInformationBox">
+                    <p>The story began in 1998, Mike's CusineMania was founded with a mission statement that stuck with us. "To explore high-quality Cuisine in one restaurant..." We wanted customers to enjoy dishes from around the world inside of one restaurant.</p>
+                    <br>
+                    <p>
+                        At first, the idea was difficult, trying to perfect the dish from its origin country and spending large amounts of money was something that in our current conditions would be impossible. But we were blessed to recieve a grant to help
+                        make this goal possible. With this grant, we were able to recieve enough funding to launch the restaurant turn the dream into a reality. When we first launched the restaurant, customers were satisfied, but we weren't well known in the public initially.
+                        This resulted in us losing hope to have enough money to continue the restaurant. Though over time, more customers knew about our restaurant and we were able to continue providing quality dishes of our customers representing different countries! We are deeply proud
+                        to see that Mike's CuisineMania has made it this far to where it is today!
+                    </p>
+
+                </div>
+                <div class="restaurantPhoto">
+                    <img src="../images/restaurantBuildingImage.jpg">
+                </div>
+            </div>
+        </div>
+
+        <div class="aboutOwnerContainer">
+            <h1>About the Owner</h1>
+            <hr />
+            <div class="aboutOwnerInfo">
+                <div class="ownerPhoto">
+                <img src="https://raw.githubusercontent.com/md37971/portfolioSite1/refs/heads/main/images/homePage/aboutMePhoto.jpg" />
+                </div>
+                <div class="aboutOwnerInformationBox">
+                    <h2>Introduction</h2>
+                    <p>Meet <b>Michael Delgado!</b> A Computer Science student that studied at the University of Arkansas - Fort Smith, who decided to turn his career around by become a chef and owner of Mike's Cuisinemania!</p>
+                    <br>
+                    <h2>Biography</h2>
+                    <p>
+                        Michael Delgado help influenced the restaurant's dream into a reality. Michael started to learn to cook at a young age, making high quality dishes for his family to enjoy. After graduating high school, he attended the University
+                        of Arkansas - Fort Smith, where he studied Computer Science. He learned several programming languages such as Python, Java, C#, SQL, HTML/CSS, etc. Learning these technologies in class has inspired Michael to create this website and
+                        and launch it online to showcase the world of our restaurant online and what we have to offer! Once he graduated, he decided to commit full time into this restaurant to continue providing customers unique cusines from different countries!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hoursContainer">
+            <h1>Hours of Operations</h1>
+            <hr/>
+            <div class="hoursInfo">
+                <div class="hoursTable">
+                    <p>
+                        If you'd like to visit our restaurant, our openings hours are listed below. You may visit us or reserve a table within these times. Please note
+                        that you cannot book a reservation that are outside the opening hours listed.
+                    </p>
+                      <table class="hoursOfOperations">
+                          <tr>
+                              <th><u>HOURS</u></th>
+                              <th><u>TIMES</u></th>
+                          </tr>
+                          <tr>
+                              <th>Monday</th>
+                              <th>7 AM - 9 PM</th>
+                          </tr>
+                          <tr>
+                              <th>Tuesday</th>
+                              <th>7 AM - 9 PM</th>
+                          </tr>
+                          <tr>
+                              <th>Wednesday</th>
+                              <th>7 AM - 9 PM</th>
+                          </tr>
+                          <tr>
+                             <th>Thursday</th>
+                             <th>7 AM - 9 PM</th>
+                          </tr>
+                          <tr>
+                            <th>Friday</th>
+                            <th>7 AM - 9 PM</th>
+                          </tr>
+                          <tr>
+                             <th>Saturday</th>
+                             <th>7 AM - 9 PM</th>
+                          </tr>
+                          <tr>
+                             <th>Sunday</th>
+                             <th><span style="color:red;"><b>CLOSED</b></span></th>
+                          </tr>
+                      </table>
+                    </div>
+                    <div class="hoursImage">
+                        <img src="../images/openImage.jpg">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+     <div class="ViewMenuBanner">
+        <h1>Interested in trying our restaurant?</h1>
+        <h1>Visit our full menu or book a reservation today!</h1>
+        <div class="viewMenuBannerButtons">
+            <button class="btn btn-primary bi bi-book-fill" @onclick="navigateFullMenu"> View Our Menu</button>
+            <button class="btn btn-primary bi bi-clipboard2-check-fill" @onclick="navigateToReservation"> Book a Reservation</button>
+             <button class="btn btn-primary bi bi-question-lg" @onclick="() => navigateToFoodItem(foodList[randomFoodItem].idMeal)"> I'm feeling lucky!</button>
+         </div>
+     </div>
+</body>
+
+@code {
+    //Import meals from the meal storage static list to select a random food item.
+    List<MealItem> foodList = MealStorage.meals.ToList();
+    int randomFoodItem = new Random().Next(0, MealLoadService.numToList);
+
+    //Methods for the user to navigate to pages.
+    public void navigateFullMenu()
+    {
+        navManager.NavigateTo("/Mikes-CuisineMania/fullMenu");
+    }
+
+    public void navigateToFoodItem(string foodID)
+    {
+        navManager.NavigateTo($"/Mikes-CuisineMania/selectedMeal/{foodID}");
+    }
+
+    public void navigateToReservation()
+    {
+        navManager.NavigateTo("/Mikes-CuisineMania/reservationPage");
+    }
+}

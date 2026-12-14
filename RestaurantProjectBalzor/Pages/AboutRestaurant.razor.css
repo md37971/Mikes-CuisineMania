@@ -1,0 +1,196 @@
+﻿body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+p,h2 {
+    text-align:center;
+}
+
+h2 {
+    color:green;
+}
+
+/*About Us Header*/
+.aboutUsHeader {
+    text-align: center;
+    background-color: gainsboro;
+    color: green;
+    padding: 25px;
+    width: 70vw;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 1.5rem;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    margin-bottom: 5%;
+}
+
+/*About restaurant Container*/
+.restaurantContainer {
+    padding: 1.8dvh;
+    width: 95%;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2.5%;
+}
+
+.restaurantContainer p {
+    width:92%;
+}
+
+.restaurantContainer h1 {
+    color: green;
+}
+
+.restaurantContainer hr {
+    border: 3px solid green;
+    border-radius: 1rem;
+    width: 15vw;
+    margin-left: 0px;
+ }
+
+.restaurantPhoto img {
+    border-radius: 1.5rem;
+    width:525px;
+    height:400px;
+}
+
+
+.aboutRestaurantInfo {
+    margin-top: 2.55vh;
+    display: flex;
+    flex-direction: row;
+}
+
+/*About Owner Container*/
+.aboutOwnerContainer {
+    padding: 1.8dvh;
+    width: 95%;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2.5%;
+}
+
+.aboutOwnerContainer h1 {
+    color: green;
+}
+
+.aboutOwnerContainer hr {
+    border: 3px solid green;
+    border-radius: 3dvh;
+    width: 25vw;
+    margin-left: 0px;
+ }
+
+.aboutOwnerInfo {
+    margin-top: 2.55vh;
+    display: flex;
+    flex-direction: row;
+}
+
+.aboutOwnerInformationBox {
+    margin-left: 2.5%;
+}
+
+.ownerPhoto img {
+    border-radius: 1rem;
+    width:400px;
+    height:600px;
+}
+
+/*Contact Us Container*/
+.hoursContainer {
+    padding: 1.8dvh;
+    width: 95%;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2.5%;
+}
+
+.hoursContainer h1 {
+    color: green;
+}
+
+    .hoursContainer h2 {
+        text-align: left;
+    }
+
+.hoursContainer hr {
+    border: 3px solid green;
+    border-radius: 3dvh;
+    width: 28vw;
+    margin-left: 0px;
+}
+
+    .hoursContainer p {
+        width: 92%;
+    }
+
+.hoursImage img {
+    border-radius: 1rem;
+    width: 550px;
+    height: 450px;
+}
+
+.hoursInfo {
+    display: flex;
+    flex-direction: row;
+}
+
+.hoursOfOperations {
+    text-align: left;
+}
+
+.hoursOfOperations th {
+    padding: 2.5px;
+}
+
+
+@media (max-width:640px) {
+    .aboutRestaurantInfo {
+        flex-direction: column;
+    }
+
+    .restaurantContainer hr {
+            width: 35vw;
+    }
+
+        .aboutRestaurantInfo img {
+            width: 70vw;
+            margin-top: 5%;
+            margin-bottom: 5%;
+        }
+
+        .aboutOwnerContainer hr {
+            width:55vw;
+        }
+
+        .aboutOwnerInfo {
+            flex-direction: column;
+        }
+
+            .aboutOwnerInfo img {
+                width: 70vw;
+                height: 110vw;
+                margin-bottom: 5%;
+                margin-top: 5%;
+            }
+
+
+        .hoursContainer hr {
+            width: 65vw;
+        }
+
+        .hoursInfo {
+            flex-direction: column;
+        }
+
+            .hoursInfo img {
+                width: 70vw;
+                height: 65vw;
+                margin-top: 5%;
+                margin-bottom: 5%;
+            }
+    }

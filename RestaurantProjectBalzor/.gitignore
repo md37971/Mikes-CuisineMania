@@ -1,0 +1,7 @@
+﻿# Common Ignored Files.
+.vs/
+bin/
+obj/
+
+#Excluding Published profiles
+*.pubxml.user

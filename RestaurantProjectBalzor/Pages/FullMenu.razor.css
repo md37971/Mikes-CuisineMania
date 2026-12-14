@@ -1,0 +1,152 @@
+﻿    body {
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    }
+
+    /* Banner Container*/
+    .bannerContainer {
+        background-color: rgb(230, 230, 230);
+    }
+
+
+/* Search Banner */
+.searchBanner {
+    background-image: linear-gradient( rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(../images/menuImage.png); /*Credit: https://images.pexels.com/photos/27969839/pexels-photo-27969839.jpeg */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+    padding: 21px;
+    padding-bottom: 4%;
+}
+
+.searchContainer {
+    margin-left:auto;
+    margin-right:auto;
+}
+
+    .searchBanner h1 {
+        font-size: 35px;
+    }
+
+    .searchBanner h3 {
+        font-size: 30px;
+    }
+
+    .searchBanner input[type=text] {
+        font-size: large;
+        width: 30vw;
+        height: 2.5rem;
+        border-radius: 0.5rem;
+    }
+
+    .searchBanner input[type=text]:focus {
+       border-color: dodgerblue;
+       box-shadow: 0 0 0 0.15rem dodgerblue;
+       outline:none;
+    }
+
+    .searchBanner button {
+        font-size: larger;
+        padding: 10px;
+        border-radius: 1vh;
+        color: white;
+        margin-right: 6%;
+        
+    }
+
+    .searchBanner button:hover {
+        cursor: pointer;
+     }
+
+    .searchFilters {
+        text-align: center;
+        padding-bottom: 1%;
+        margin-bottom:5dvh;
+    }
+
+    .searchFilters h3 {
+        font-size: 25px;
+    }
+
+        .searchFilters h4 {
+            padding: 5px;
+        }
+
+    .searchFilters input[type="radio"] {
+        margin-left: 100px;
+    }
+
+    /* Result Container */
+    .resultContainer {
+        margin-bottom:5dvh;
+    }
+
+
+    /* Search Results */
+    .foodCardResults {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        gap: 30px;
+    }
+
+    hr {
+       border:2px solid gray;
+       border-radius:0.5rem;
+    }
+
+    .noMealsMessage {
+        text-align: center;
+        margin-top: 5%;
+        font-size: larger;
+    }
+
+.foodCard {
+    width: 350px;
+    height: auto;
+    padding-left: 25px;
+    padding-right: 25px;
+    padding-top: 1.5%;
+    padding-bottom: 1.5%;
+    text-align: center;
+    background-color: white;
+    border-radius: 1vh;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    transform: scale(1);
+    transition: 0.5s;
+}
+
+    .foodCard:hover {
+        transform:scale(1.05);
+        transition:0.5s;
+    }
+
+    .foodCard img {
+        width: 240px;
+        height: 200px;
+        border-radius: 1rem;
+     }
+
+    .foodCard button {
+        font-size: large;
+        padding: 15px;
+        border-radius: 0.5rem;
+        background-color: green;
+        color: white;
+        text-align:center;
+        border:none;
+        /*
+        transform:scale(1);
+        transition: 0.5s;
+        */
+    }
+
+    .foodCard button:hover {
+         cursor: pointer;
+         background-color: darkgreen;
+         /*
+         transform: scale(1.05);
+         transition: 0.5s;
+         */
+    }
